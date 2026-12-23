@@ -1,6 +1,6 @@
 # Pare-feu
 
-Petit jeu d'arcade en Python (Pygame) où l'on joue le rôle d'un pare-feu : des paquets arrivent sur le serveur, il faut décider vite s'ils passent ou s'ils se font bloquer.
+Petit jeu d'arcade en Python où l'on joue le rôle d'un pare-feu : des paquets arrivent sur le serveur, il faut décider vite s'ils passent ou s'ils se font bloquer.
 
 <p>
   <img src="captures/liste-noire.png" alt="Niveau 4 : paquet en approche et tableau des règles" width="49%">
