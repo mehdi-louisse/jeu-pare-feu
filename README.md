@@ -1,76 +1,32 @@
 # Pare-feu
 
-Jeu d'arcade sur la sécurité réseau en Python.
-
-Des paquets réseau foncent vers votre serveur, et vous êtes le pare-feu : comparez chacun au tableau de règles, laissez passer les bons et bloquez les autres.
+Petit jeu d'arcade en Python (Pygame) où l'on joue le rôle d'un pare-feu : des paquets arrivent sur le serveur, il faut décider vite s'ils passent ou s'ils se font bloquer.
 
 <p>
-  <img src="captures/liste-noire.png" alt="Niveau 4 : un paquet arrive, le tableau de règles est en bas" width="49%">
-  <img src="captures/boss-final.png" alt="Le boss final : un cheval de Troie et sa barre de vie, dans un décor rouge" width="49%">
+  <img src="captures/liste-noire.png" alt="Niveau 4 : paquet en approche et tableau des règles" width="49%">
+  <img src="captures/boss-final.png" alt="Boss final : le cheval de Troie" width="49%">
 </p>
 
-## But du jeu
+## Comment on joue
 
-- Chaque paquet affiche son protocole, le port visé et son adresse IP d'origine.
-- Les règles se lisent de haut en bas : la première qui correspond au paquet décide. Si aucune ne correspond, le paquet est bloqué.
-- Autoriser une attaque coûte 25 % de l'intégrité du serveur, répondre trop tard 15 %, bloquer un vrai client 10 %. À 0 %, la partie est perdue.
+Chaque paquet affiche son protocole, son port et son IP source. Les règles s'appliquent **de haut en bas** : la première qui matche gagne, et si rien ne correspond on bloque par défaut.
 
-| Niveau | Nouveauté |
-| --- | --- |
-| 1. Le site web | HTTP et HTTPS, en TCP |
-| 2. Les noms de domaine | DNS, en UDP seulement |
-| 3. L'accès administrateur | SSH, réservé au réseau local |
-| 4. La liste noire | Un réseau entier banni, par une règle placée en premier |
-| 5. Boss final : le cheval de Troie | MySQL, réservé au réseau local |
+- Laisser passer une attaque : **-25 %** d'intégrité
+- Trop lent : **-15 %**
+- Bloquer un vrai client : **-10 %**
+- À 0 %, c'est perdu.
 
-## Lancer le jeu
+Progression sur 5 niveaux :
+1. **Le site web** — HTTP et HTTPS (TCP)
+2. **Les noms de domaine** — DNS (UDP uniquement)
+3. **L'accès admin** — SSH réservé au réseau local
+4. **La liste noire** — un réseau complet banni en haut de la table
+5. **Boss final (cheval de Troie)** — MySQL réservé au réseau local
 
-Il faut Python 3.10 ou plus récent (testé avec Python 3.13). Dans le dossier du projet :
+## Lancer le projet
 
-```
+Prérequis : Python 3.10+ (dev/testé sous 3.13).
+
+```bash
 pip install -r requirements.txt
 python jeu.py
-```
-
-## Commandes
-
-| Touche | Effet |
-| --- | --- |
-| `→` | Autoriser le paquet éclairé |
-| `←` | Le bloquer |
-| `Espace` | Passer à l'écran suivant |
-| `Échap` | Quitter |
-
-Les deux boutons à l'écran marchent aussi à la souris.
-
-## Organisation du code
-
-| Fichier | Rôle |
-| --- | --- |
-| `regles.py` | Les paquets, les règles et la décision du pare-feu |
-| `niveaux.py` | Les règles et la vitesse de chaque niveau, la création des paquets |
-| `partie.py` | Le score, les erreurs, la victoire et la défaite |
-| `affichage.py` | Les dessins et les effets, avec Pygame |
-| `boss.py` | Le cheval de Troie, dessiné pixel par pixel |
-| `jeu.py` | La fenêtre, le clavier, la souris et la boucle principale |
-| `tests.py` | Les tests automatiques |
-
-Notions utilisées : protocoles TCP et UDP, ports, sous-réseaux (module `ipaddress`), classes (`dataclass`), séparation entre la logique et l'affichage, tests unitaires.
-
-## Tests
-
-```
-python -m unittest tests
-```
-
-Les 10 tests vérifient les règles et font jouer des parties entières à un joueur automatique, sans ouvrir de fenêtre.
-
-## Limites
-
-Ce pare-feu juge chaque paquet séparément (filtrage sans état). Un vrai pare-feu comme pfSense suit aussi les connexions déjà ouvertes.
-
-Les adresses IP publiques du jeu viennent de plages réservées aux exemples (RFC 5737).
-
-## Contexte
-
-Projet personnel, réalisé en décembre 2026 avec l'aide de Claude.
