@@ -1,6 +1,6 @@
 # Pare-feu
 
-Jeu d'arcade sur la sécurité réseau, écrit en Python (Pygame).
+Jeu d'arcade sur la sécurité réseau en Python.
 
 Des paquets réseau foncent vers votre serveur, et vous êtes le pare-feu : comparez chacun au tableau de règles, laissez passer les bons et bloquez les autres.
 
@@ -73,4 +73,4 @@ Les adresses IP publiques du jeu viennent de plages réservées aux exemples (RF
 
 ## Contexte
 
-Projet personnel, réalisé en décembre 2026 avec l'aide d'une IA (Claude). J'ai choisi le thème et conçu le boss final : sa règle, sa difficulté et son décor.
+Projet personnel, réalisé en décembre 2026 avec l'aide de Claude.
