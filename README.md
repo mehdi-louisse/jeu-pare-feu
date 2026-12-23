@@ -30,3 +30,33 @@ Prérequis : Python 3.10+ (dev/testé sous 3.13).
 ```bash
 pip install -r requirements.txt
 python jeu.py
+
+```
+
+Touches : `→` autoriser, `←` bloquer, `Espace` écran suivant, `Échap` quitter. Les boutons cliquables à l'écran fonctionnent aussi à la souris.
+
+## Structure rapide
+
+* `regles.py` — modèles de paquets/règles et logique de filtrage (`ipaddress`, `dataclass`)
+* `niveaux.py` — définition des règles, vitesses et génération des vagues
+* `partie.py` — score, intégrité, victoire/défaite
+* `affichage.py` — rendu Pygame et effets
+* `boss.py` — sprite du cheval de Troie dessiné pixel par pixel
+* `jeu.py` — boucle principale et gestion clavier/souris
+* `tests.py` — tests unitaires (`unittest`)
+
+Pour lancer les 10 tests (logique + parties simulées sans ouvrir de fenêtre) :
+
+```bash
+python -m unittest tests
+
+```
+
+## Notes
+
+
+Projet perso (décembre 2026). L'objectif était de mêler Pygame et notions de base en filtrage réseau tout en gardant la logique séparée de l'affichage pour pouvoir la tester facilement. Design du README et du jeu faits avec Claude.
+
+```
+
+```
