@@ -56,7 +56,3 @@ python -m unittest tests
 
 
 Projet perso (décembre 2026). L'objectif était de mêler Pygame et notions de base en filtrage réseau tout en gardant la logique séparée de l'affichage pour pouvoir la tester facilement. Design du README et du jeu faits avec Claude.
-
-```
-
-```
